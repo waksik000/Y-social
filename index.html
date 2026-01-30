@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Y social</title>
+    <meta
+      name="description"
+      content="Y social is a platform for connecting with friends and sharing experiences."
+    />
+    <link rel="stylesheet" href="./styles/main.css" />
+    <link rel="stylesheet" href="./styles/components.css" />
+    <link rel="stylesheet" href="./styles/responsive.css" />
+    <link rel="stylesheet" href="./styles/animations.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__container">
+        <div class="header__logo">
+          <h1>Y social</h1>
+        </div>
+
+        <div class="search-bar">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Поиск пользователей и постов"
+          />
+          <button class="search-btn">🔍</button>
+        </div>
+
+        <div class="header-actions">
+          <button class="notification-btn" aria-label="Уведомления">
+            🔔
+            <span class="notification-badge" id="notificationBadge">0</span>
+          </button>
+
+          <button class="profile-btn" aria-label="'Профиль">👤</button>
+          <button class="logout=btn" id="logoutBtn" aria-label="Выход">
+            🚪
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-container">
+      <aside class="sidebar sidebar-left">
+        <nav class="nav-menu">
+          <ul class="nav=links">
+            <li>
+              <a href="#feed" class="nav-link active" data-page="feed"
+                >🏠 Главная</a
+              >
+            </li>
+            <li>
+              <a href="#explore" class="nav-link" data-page="explore"
+                >🔍 Интересное</a
+              >
+            </li>
+            <li>
+              <a href="#messages" class="nav-link" data-page="messages"
+                >💬 Сообщения</a
+              >
+            </li>
+            <li>
+              <a href="#profile" class="nav-link" data-page="profile"
+                >👤 Профиль</a
+              >
+            </li>
+            <li>
+              <a href="#settings" class="nav-link" data-page="settings"
+                >⚙️ Настройки</a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <button class="create-post-btn">✏️ Создать пост</button>
+      </aside>
+
+            <!-- MAIN FEED -->
+            <main class="main-feed">
+                
+                <!-- POST CREATION FORM -->
+                <section class="post-creation">
+                    <div class="post-creator">
+                        <img id="userAvatar" src="assets/avatars/default.png" alt="Ваш аватар" class="avatar">
+                        <form id="postForm" class="post-form">
+                            <textarea id="postContent" class="post-textarea" 
+                                      placeholder="Поделись своей мыслью..." 
+                                      maxlength="5000"></textarea>
+                            
+                            <div class="post-form-actions">
+                                <div class="post-form-left">
+                                    <input type="file" id="imageUpload" class="image-upload" accept="image/*" hidden>
+                                    <button type="button" class="form-btn" id="imageBtn" aria-label="Добавить изображение">
+                                        🖼️
+                                    </button>
+                                    <button type="button" class="form-btn" id="emojiBtn" aria-label="Добавить эмодзи">
+                                        😊
+                                    </button>
+                                </div>
+                                <button type="submit" class="submit-btn" id="submitPostBtn">
+                                    Опубликовать
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- POSTS FEED -->
+                <section class="posts-section">
+                    <div class="posts-container" id="postsContainer">
+                        <!-- Посты будут загружены JS -->
+                    </div>
+                </section>
+
+                <!-- LOADING INDICATOR -->
+                <div class="loading-indicator" id="loadingIndicator" hidden>
+                    <span class="spinner"></span> Загрузка...
+                </div>
+
+            </main>
+
+            <!-- RIGHT SIDEBAR - RECOMMENDATIONS -->
+            <aside class="sidebar sidebar-right">
+                
+                <!-- CURRENT USER INFO -->
+                <section class="user-widget">
+                    <div class="user-info" id="currentUserInfo">
+                        <img id="profileAvatar" src="assets/avatars/default.png" alt="Аватар" class="avatar-large">
+                        <h3 id="userFullName">Имя пользователя</h3>
+                        <p id="userUsername">@username</p>
+                        <p id="userBio" class="user-bio">Биография</p>
+                        
+                        <div class="user-stats">
+                            <div class="stat">
+                                <span class="stat-number" id="followersCount">0</span>
+                                <span class="stat-label">Подписчики</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" id="followingCount">0</span>
+                                <span class="stat-label">Подписки</span>
+                            </div>
+                        </div>
+                        
+                        <button class="edit-profile-btn" id="editProfileBtn">
+                            ✏️ Редактировать профиль
+                        </button>
+                    </div>
+                </section>
+
+                <!-- RECOMMENDATIONS -->
+                <section class="recommendations">
+                    <h3 class="section-title">Рекомендации</h3>
+                    <div class="recommendations-list" id="recommendationsList">
+                        <!-- Рекомендации будут загружены JS -->
+                    </div>
+                </section>
+
+                <!-- TRENDING HASHTAGS -->
+                <section class="trending">
+                    <h3 class="section-title">Тренды</h3>
+                    <div class="trends-list" id="trendsList">
+                        <!-- Тренды будут загружены JS -->
+                    </div>
+                </section>
+
+            </aside>
+
+        </div>
+
+    </div>
+
+    <!-- MODALS -->
+    
+    <!-- AUTH MODAL -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <button class="modal-close" id="authModalClose">✕</button>
+            <div class="auth-container" id="authContainer">
+                <!-- Форма авторизации будет загружена JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- POST DETAIL MODAL -->
+    <div class="modal" id="postModal">
+        <div class="modal-content modal-large">
+            <button class="modal-close" id="postModalClose">✕</button>
+            <div class="post-detail" id="postDetail">
+                <!-- Деталь поста будет загружена JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT PROFILE MODAL -->
+    <div class="modal" id="editProfileModal">
+        <div class="modal-content">
+            <button class="modal-close" id="editProfileModalClose">✕</button>
+            <form id="editProfileForm" class="edit-profile-form">
+                <!-- Форма редактирования профиля -->
+            </form>
+        </div>
+    </div>
+
+    <!-- NOTIFICATIONS TOAST -->
+    <div class="notifications-container" id="notificationsContainer">
+        <!-- Toast уведомления будут добавлены JS -->
+    </div>
+
+    <!-- SCRIPTS -->
+    <!-- Утилиты -->
+    <script src="js/utils/Constants.js"></script>
+    <script src="js/utils/DateUtils.js"></script>
+    <script src="js/utils/StringUtils.js"></script>
+    <script src="js/utils/ArrayUtils.js"></script>
+    <script src="js/utils/Helpers.js"></script>
+
+    <!-- Модели -->
+    <script src="js/models/User.js"></script>
+    <script src="js/models/Post.js"></script>
+    <script src="js/models/Comment.js"></script>
+
+    <!-- Сервисы -->
+    <script src="js/services/StorageService.js"></script>
+    <script src="js/services/ValidationService.js"></script>
+    <script src="js/services/UserService.js"></script>
+    <script src="js/services/PostService.js"></script>
+
+    <!-- UI -->
+    <script src="js/ui/NotificationManager.js"></script>
+    <script src="js/ui/Renderer.js"></script>
+    <script src="js/ui/FormHandler.js"></script>
+    <script src="js/ui/EventManager.js"></script>
+
+    <!-- Данные и инициализация -->
+    <script src="data/seed-data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/init.js"></script>
+    </div>
+  </body>
+</html>
