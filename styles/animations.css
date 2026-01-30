@@ -1,0 +1,391 @@
+/* ===== ОСНОВНЫЕ АНИМАЦИИ ===== */
+
+/* Плавное появление элемента */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Плавное исчезновение элемента */
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+/* Появление справа */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Исчезновение вправо */
+@keyframes slideOutRight {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+/* Появление слева */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Появление сверху */
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Появление снизу */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Масштабирование */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes scaleOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+}
+
+/* Вращение */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Пульсирование */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Мигание */
+@keyframes blink {
+    0%, 50%, 100% {
+        opacity: 1;
+    }
+    25%, 75% {
+        opacity: 0.5;
+    }
+}
+
+/* Покачивание */
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-2px);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(2px);
+    }
+}
+
+/* Прыжок */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Волна */
+@keyframes wave {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-5deg);
+    }
+    75% {
+        transform: rotate(5deg);
+    }
+}
+
+/* ===== ПРИМЕНЕНИЕ АНИМАЦИЙ ===== */
+
+/* Загрузчик */
+.spinner {
+    animation: spin 1s linear infinite;
+}
+
+/* Пульсирующий элемент */
+.pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Уведомления */
+.notification {
+    animation: slideInRight 0.3s ease forwards;
+}
+
+.notification.show {
+    animation: slideInRight 0.3s ease;
+}
+
+.notification.hide {
+    animation: slideOutRight 0.3s ease forwards;
+}
+
+/* Модали */
+.modal-content {
+    animation: slideInUp 0.3s ease;
+}
+
+.modal-confirm-content,
+.modal-prompt-content {
+    animation: scaleIn 0.3s ease;
+}
+
+/* Формы */
+.form-input {
+    transition: all 0.3s ease;
+}
+
+.form-input:focus {
+    animation: pulse 0.3s ease;
+}
+
+/* Кнопки при наведении */
+.btn {
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    animation: none;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Посты */
+.post {
+    animation: fadeIn 0.3s ease;
+}
+
+.post:hover {
+    animation: none;
+}
+
+/* Комментарии */
+.comment {
+    animation: slideInUp 0.3s ease;
+}
+
+/* ===== ПЕРЕХОДЫ ===== */
+
+/* Общие переходы */
+* {
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Быстрые переходы для интерактивных элементов */
+.post-action-btn,
+.follow-btn,
+.nav-link {
+    transition: all 0.2s ease;
+}
+
+/* ===== СОСТОЯНИЯ ЗАГРУЗКИ ===== */
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+.loading-skeleton {
+    background: linear-gradient(
+        90deg,
+        var(--bg-secondary) 25%,
+        var(--bg-tertiary) 50%,
+        var(--bg-secondary) 75%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+}
+
+/* ===== ОСОБЫЕ ЭФФЕКТЫ ===== */
+
+/* Красивое появление текста */
+.text-reveal {
+    animation: fadeIn 0.5s ease;
+}
+
+/* Эффект "морозного стекла" */
+.glassmorphism {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Glow эффект */
+.glow {
+    box-shadow: 0 0 20px rgba(29, 161, 242, 0.5);
+}
+
+.glow:hover {
+    box-shadow: 0 0 30px rgba(29, 161, 242, 0.7);
+}
+
+/* ===== СЛОЖНЫЕ АНИМАЦИИ ===== */
+
+/* Анимация успеха */
+@keyframes success {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.success-animation {
+    animation: success 0.6s ease;
+}
+
+/* Анимация ошибки */
+@keyframes error {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(5px);
+    }
+}
+
+.error-animation {
+    animation: error 0.5s ease;
+}
+
+/* ===== ОТКЛЮЧЕНИЕ АНИМАЦИЙ ДЛЯ ДОСТУПНОСТИ ===== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ===== ПЛАВКИЕ ПЕРЕХОДЫ ДЛЯ ВСЕХ СТРАНИЦ ===== */
+
+@media (prefers-color-scheme: dark) {
+    * {
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+}
+
+/* ===== HOVER ЭФФЕКТЫ ===== */
+
+.post:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.recommendation-card:hover,
+.trend-card:hover {
+    transform: translateY(-1px);
+}
+
+.post-image:hover {
+    transform: scale(1.02);
+    filter: brightness(1.1);
+}
+
+/* ===== DELAY АНИМАЦИЙ ===== */
+
+.post:nth-child(1) { animation-delay: 0.1s; }
+.post:nth-child(2) { animation-delay: 0.2s; }
+.post:nth-child(3) { animation-delay: 0.3s; }
+.post:nth-child(4) { animation-delay: 0.4s; }
+.post:nth-child(5) { animation-delay: 0.5s; }
+
+.recommendation-card:nth-child(1) { animation-delay: 0.1s; }
+.recommendation-card:nth-child(2) { animation-delay: 0.2s; }
+.recommendation-card:nth-child(3) { animation-delay: 0.3s; }
+.recommendation-card:nth-child(4) { animation-delay: 0.4s; }
+.recommendation-card:nth-child(5) { animation-delay: 0.5s; }
