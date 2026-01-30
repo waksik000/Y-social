@@ -26,7 +26,7 @@ const createUser = (username, email, fullName, password) => {
 };
 
 
-const updateUserProfile(user, updatedData) => {
+const updateUserProfile = (user, updatedData) => {
     return {
         ...user,
         ...updatedData,
