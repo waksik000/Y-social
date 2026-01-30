@@ -14,12 +14,12 @@ const createUser = (username, email, fullName, password) => {
         coverUrl: DEFAULTS.COVER_URL,
         followers: 0,
         following: 0,
-        followerList: [],
+        followersList: [],
         followingList: [],
-        isVerifed: false,
+        isVerified: false,
         status: USER_STATUS.ONLINE,
         createdAt: new Date().toISOString(),
-        updatetAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
         }
 
     return newUser;
@@ -30,22 +30,99 @@ const updateUserProfile = (user, updatedData) => {
     return {
         ...user,
         ...updatedData,
-        updatetAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
     }
-}
+};
 
 const followUser = (currentUser, targetUser) => {
-    // Если уже подписан, то ничего не делаем
     if (currentUser.followingList.includes(targetUser.id)){
         return null
     }
-
-    // Добавляем подписку
 
     const updatedCurrent = {
         ...currentUser,
         followingList: [...currentUser.followingList, targetUser.id],
         following: currentUser.following + 1,
-        updatetAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
     }
-}
+
+    const updatedTarget = {
+        ...targetUser,
+        followersList: [...targetUser.followersList, currentUser.id],
+        followers: targetUser.followers + 1,
+        updatedAt: new Date().toISOString(),
+    }
+
+    return { updatedCurrent, updatedTarget};
+};
+
+const unfollowUser = (currentUser, targetUser) => {
+    if (!currentUser.followingList.includes(targetUser.id)) {
+        return null;
+    }
+
+    const updatedCurrent = {
+        ...currentUser,
+        followingList: currentUser.followingList.filter(id => id !== targetUser.id),
+        following: currentUser.following - 1,
+        updatedAt: new Date().toISOString()
+    };
+
+    const updatedTarget = {
+        ...targetUser,
+        followersList: targetUser.followersList.filter(id => id !== currentUser.id),
+        followers: targetUser.followers - 1,
+        updatedAt: new Date().toISOString()
+    };
+
+    return { updatedCurrent, updatedTarget };
+};
+
+const isFollowing = (currentUser, targetUserId) => {
+    return currentUser.followingList.includes(targetUserId);
+};
+
+const searchUsers = (query, allUsers) => {
+    if (!query || query.trim() === '') {
+        return [];
+    }
+
+    const searchTerm = query.toLowerCase();
+    return allUsers.filter(user => 
+        user.username.toLowerCase().includes(searchTerm) ||
+        user.fullName.toLowerCase().includes(searchTerm)
+    );
+};
+
+const checkUsernameExists = (username, allUsers) => {
+    return allUsers.some(user => user.username.toLowerCase() === username.toLowerCase());
+};
+
+const checkEmailExists = (email, allUsers) => {
+    return allUsers.some(user => user.email.toLowerCase() === email.toLowerCase());
+};
+
+const getUserById = (userId, allUsers) => {
+    return allUsers.find(user => user.id === userId) || null;
+};
+
+const getFollowersList = (user, allUsers) => {
+    return user.followersList
+        .map(followerId => getUserById(followerId, allUsers))
+        .filter(follower => follower !== null);
+};
+
+const getFollowingList = (user, allUsers) => {
+    return user.followingList
+        .map(followingId => getUserById(followingId, allUsers))
+        .filter(following => following !== null);
+};
+
+const isValidUser = (user) => {
+    return user &&
+           user.id &&
+           user.username &&
+           user.email &&
+           user.fullName &&
+           user.password;
+};
